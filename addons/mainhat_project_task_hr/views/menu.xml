@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_nhat_project_task_root"
+              name="Mai Phạm Nhất ERP"
+              sequence="10"/>
+
+    <menuitem id="menu_nhat_project_management"
+              name="Quản lý dự án"
+              parent="menu_nhat_project_task_root"
+              sequence="10"/>
+
+    <menuitem id="menu_nhat_project"
+              name="Dự án"
+              parent="menu_nhat_project_management"
+              action="action_nhat_project"
+              sequence="10"/>
+
+    <menuitem id="menu_nhat_task"
+              name="Công việc"
+              parent="menu_nhat_project_management"
+              action="action_nhat_task"
+              sequence="20"/>
+
+</odoo>

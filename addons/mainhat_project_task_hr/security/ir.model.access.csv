@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_nhat_project_user,access.nhat.project.user,model_nhat_project,base.group_user,1,1,1,1
+access_nhat_task_user,access.nhat.task.user,model_nhat_task,base.group_user,1,1,1,1

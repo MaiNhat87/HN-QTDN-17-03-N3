@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ========================= -->
+    <!-- TREE VIEW: CÔNG VIỆC -->
+    <!-- ========================= -->
+    <record id="view_nhat_task_tree" model="ir.ui.view">
+        <field name="name">nhat.task.tree</field>
+        <field name="model">nhat.task</field>
+        <field name="arch" type="xml">
+            <tree string="Danh sách công việc"
+                  decoration-success="state == 'done'"
+                  decoration-danger="state == 'cancel'"
+                  decoration-warning="state == 'review'">
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="employee_id"/>
+                <field name="deadline"/>
+                <field name="priority"/>
+                <field name="state"/>
+                <field name="progress" widget="progressbar"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- ========================= -->
+    <!-- FORM VIEW: CÔNG VIỆC -->
+    <!-- ========================= -->
+    <record id="view_nhat_task_form" model="ir.ui.view">
+        <field name="name">nhat.task.form</field>
+        <field name="model">nhat.task</field>
+        <field name="arch" type="xml">
+            <form string="Công việc">
+                <header>
+                    <button name="action_start_task"
+                            string="Bắt đầu"
+                            type="object"
+                            class="btn-primary"
+                            attrs="{'invisible': [('state', '!=', 'new')]}"/>
+
+                    <button name="action_review_task"
+                            string="Chờ kiểm tra"
+                            type="object"
+                            class="btn-secondary"
+                            attrs="{'invisible': [('state', '!=', 'doing')]}"/>
+
+                    <button name="action_done_task"
+                            string="Hoàn thành"
+                            type="object"
+                            class="btn-success"
+                            attrs="{'invisible': [('state', 'in', ['done', 'cancel'])]}"/>
+
+                    <button name="action_cancel_task"
+                            string="Hủy"
+                            type="object"
+                            attrs="{'invisible': [('state', 'in', ['done', 'cancel'])]}"/>
+
+                    <button name="action_reset_task"
+                            string="Đưa về mới tạo"
+                            type="object"
+                            attrs="{'invisible': [('state', '=', 'new')]}"/>
+
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="new,doing,review,done"/>
+                </header>
+
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Nhập tên công việc"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Thông tin công việc">
+                            <field name="project_id"/>
+                            <field name="employee_id"/>
+                            <field name="deadline"/>
+                            <field name="priority"/>
+                        </group>
+
+                        <group string="Tiến độ">
+                            <field name="progress" widget="progressbar"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Mô tả công việc">
+                            <field name="description"
+                                   placeholder="Nhập nội dung chi tiết công việc"/>
+                        </page>
+
+                        <page string="Nhật ký công việc">
+                            <field name="work_log"
+                                   placeholder="Nhập quá trình thực hiện, vấn đề phát sinh, kết quả xử lý"/>
+                        </page>
+                    </notebook>
+                </sheet>
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- ========================= -->
+    <!-- SEARCH VIEW: CÔNG VIỆC -->
+    <!-- ========================= -->
+    <record id="view_nhat_task_search" model="ir.ui.view">
+        <field name="name">nhat.task.search</field>
+        <field name="model">nhat.task</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm công việc">
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="employee_id"/>
+
+                <filter name="filter_doing"
+                        string="Đang thực hiện"
+                        domain="[('state','=','doing')]"/>
+
+                <filter name="filter_review"
+                        string="Chờ kiểm tra"
+                        domain="[('state','=','review')]"/>
+
+                <filter name="filter_done"
+                        string="Hoàn thành"
+                        domain="[('state','=','done')]"/>
+
+                <group expand="0" string="Nhóm theo">
+                    <filter name="group_by_project"
+                            string="Dự án"
+                            context="{'group_by':'project_id'}"/>
+
+                    <filter name="group_by_employee"
+                            string="Nhân viên"
+                            context="{'group_by':'employee_id'}"/>
+
+                    <filter name="group_by_state"
+                            string="Trạng thái"
+                            context="{'group_by':'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ========================= -->
+    <!-- ACTION: CÔNG VIỆC -->
+    <!-- ========================= -->
+    <record id="action_nhat_task" model="ir.actions.act_window">
+        <field name="name">Công việc</field>
+        <field name="res_model">nhat.task</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_nhat_task_search"/>
+    </record>
+
+</odoo>
